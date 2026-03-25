@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop with Annie for curated aesthetic essentials, jewelry, bundles, and room decor.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <title>Shop with Annie | Aesthetic Essentials</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link id="heading-font-link" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link id="body-font-link" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['var(--font-heading-name)', 'serif'],
+            body: ['var(--font-body-name)', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#fbcfe8',
+              300: '#f9a8d4',
+              400: '#f472b6',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+              800: '#9d174d',
+              900: '#831843',
+            },
+            secondary: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          },
+          spacing: {
+            base: 'var(--space-base)',
+          },
+          borderRadius: {
+            small: 'var(--radius-small)',
+            large: 'var(--radius-large)',
+          },
+          boxShadow: {
+            custom: 'var(--shadow-custom)',
+            'custom-hover': 'var(--shadow-custom-hover)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      /* Typography */
+      --font-heading-name: 'Playfair Display';
+      --font-body-name: 'Quicksand';
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Quicksand', sans-serif;
+      --letter-spacing-heading: 0.5px;
+      --letter-spacing-body: 0px;
+      
+      /* Spacing */
+      --space-base: 1rem;
+      
+      /* Borders */
+      --radius-small: 8px;
+      --radius-large: 16px;
+      --border-width: 2px;
+      
+      /* Shadows */
+      --shadow-color: 236 72 153; /* Pink-500 */
+      --shadow-offset-x: 4px;
+      --shadow-offset-y: 4px;
+      --shadow-blur: 0px;
+      --shadow-spread: 0px;
+      --shadow-opacity: 0.2;
+      --shadow-custom: 4px 4px 0px rgba(236, 72, 153, 0.2);
+      --shadow-custom-hover: 2px 2px 0px rgba(236, 72, 153, 0.3);
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 420px) {
+      .logo-text {
+        display: none;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .announcement-text {
+        font-size: 0.72rem;
+        line-height: 1rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+
+      #home h1 {
+        font-size: 1.9rem;
+        line-height: 2.2rem;
+      }
+
+      #home p {
+        font-size: 0.95rem;
+      }
+
+      #products [data-product-card] > div:first-child {
+        height: 13rem;
+      }
+
+      #best-sellers [data-product-card] > img {
+        height: 11rem;
+      }
+
+      #mobile-menu {
+        padding-bottom: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body class="font-body bg-neutral-50 text-neutral-800" style="height: auto; min-height: 100%;">
+
+  <!-- Announcement Bar -->
+  <div class="announcement-text bg-primary-100 text-primary-900 py-2 text-center text-sm font-medium">
+    ✨ Free delivery on all orders over ₦50000 within ogbomoso! Shop the aesthetic now. ✨
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-primary-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 sm:h-20">
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button id="mobile-menu-button" type="button" class="text-neutral-600 hover:text-primary-600 p-2" aria-label="Toggle menu" aria-expanded="false">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <!-- Logo -->
+        <div class="flex-shrink-0 flex items-center">
+          <a href="#home" class="flex items-center gap-2 nav-link">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 bg-primary-100 rounded-full flex items-center justify-center text-primary-600">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <span class="logo-text font-heading text-lg sm:text-2xl font-bold text-neutral-900 tracking-tight">Shop with Annie</span>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#products" class="text-neutral-600 hover:text-primary-600 font-medium transition-colors nav-link">New Arrivals</a>
+          <a href="#categories" class="text-neutral-600 hover:text-primary-600 font-medium transition-colors nav-link">Categories</a>
+          <a href="#values" class="text-neutral-600 hover:text-primary-600 font-medium transition-colors nav-link">Why Us</a>
+          <a href="#newsletter" class="text-neutral-600 hover:text-primary-600 font-medium transition-colors nav-link">Newsletter</a>
+          <a href="#footer" class="text-neutral-600 hover:text-primary-600 font-medium transition-colors nav-link">Contact</a>
+        </div>
+
+        <!-- Icons -->
+        <div class="flex items-center space-x-1 sm:space-x-4">
+          <button id="open-search-modal" class="text-neutral-600 hover:text-primary-600 p-2 transition-colors" aria-label="Open search">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+          <button id="open-wishlist-modal" class="text-neutral-600 hover:text-primary-600 p-2 transition-colors" aria-label="Open wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </button>
+          <button id="open-cart-modal" class="text-neutral-600 hover:text-primary-600 p-2 transition-colors relative" aria-label="Open cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-count" class="absolute top-0 right-0 w-4 h-4 bg-primary-500 text-white text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="md:hidden hidden pb-4 border-t border-primary-100">
+        <div class="pt-4 flex flex-col gap-3 text-sm font-medium">
+          <a href="#products" class="text-neutral-700 hover:text-primary-600 transition-colors nav-link">New Arrivals</a>
+          <a href="#categories" class="text-neutral-700 hover:text-primary-600 transition-colors nav-link">Categories</a>
+          <a href="#values" class="text-neutral-700 hover:text-primary-600 transition-colors nav-link">Why Us</a>
+          <a href="#newsletter" class="text-neutral-700 hover:text-primary-600 transition-colors nav-link">Newsletter</a>
+          <a href="#footer" class="text-neutral-700 hover:text-primary-600 transition-colors nav-link">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative bg-primary-50 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative z-10 pb-8 bg-primary-50/90 backdrop-blur-[1px] sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
+        <div class="hidden lg:block absolute inset-y-0 -right-24 w-24 bg-gradient-to-r from-primary-50/90 to-transparent pointer-events-none"></div>
+        <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+          <div class="sm:text-center lg:text-left">
+            <span class="inline-block py-1 px-3 rounded-full bg-white text-primary-600 text-sm font-semibold mb-4 shadow-sm border border-primary-100">New Collection 2026</span>
+            <h1 class="font-heading text-4xl tracking-tight font-extrabold text-neutral-900 sm:text-5xl md:text-6xl">
+              <span class="block xl:inline">Curated aesthetics for</span>
+              <span class="block text-primary-600 xl:inline">your dream lifestyle</span>
+            </h1>
+            <p class="mt-3 text-base text-neutral-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+              Discover our hand-picked collection of girly essentials, room decor, and accessories designed to bring joy and beauty to your everyday life.
+            </p>
+            <div class="mt-5 sm:mt-8 flex flex-col sm:flex-row sm:justify-center lg:justify-start gap-4">
+              <div class="rounded-small shadow-custom">
+                <a href="#products" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-small text-white bg-primary-600 hover:bg-primary-700 md:py-4 md:text-lg md:px-10 transition-all">
+                  Shop Now
+                </a>
+              </div>
+              <div>
+                <a href="#categories" class="w-full flex items-center justify-center px-8 py-3 border-2 border-primary-200 text-base font-medium rounded-small text-primary-700 bg-white hover:bg-primary-50 md:py-4 md:text-lg md:px-10 transition-all">
+                  View Lookbook
+                </a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:overflow-hidden lg:rounded-l-[3rem]">
+      <img class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="https://images.pexels.com/photos/7703038/pexels-photo-7703038.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Jewelry and beauty collection">
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="py-12 sm:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="font-heading text-3xl font-bold text-neutral-900">Shop by Category</h2>
+        <p class="mt-2 text-neutral-600">Find exactly what fits your vibe</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Category 1 -->
+        <a href="#" class="group relative rounded-large overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-80">
+          <img src="https://images.pexels.com/photos/14111392/pexels-photo-14111392.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+            <h3 class="font-heading text-2xl text-white font-bold">Chain</h3>
+            <p class="text-white/90 mt-1">Elegant everyday style</p>
+          </div>
+        </a>
+        
+        <!-- Category 2 -->
+        <a href="#" class="group relative rounded-large overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-80">
+          <img src="https://images.pexels.com/photos/14509642/pexels-photo-14509642.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Handchain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+            <h3 class="font-heading text-2xl text-white font-bold">Handchain</h3>
+            <p class="text-white/90 mt-1">Delicate hand jewelry</p>
+          </div>
+        </a>
+        
+        <!-- Category 3 -->
+        <a href="#" class="group relative rounded-large overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-80">
+          <img src="https://images.pexels.com/photos/6978063/pexels-photo-6978063.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Face Night Mask" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+            <h3 class="font-heading text-2xl text-white font-bold">Face Night Mask</h3>
+            <p class="text-white/90 mt-1">Nighttime skincare ritual</p>
+          </div>
+        </a>
+
+        <!-- Category 4 -->
+        <a href="#" class="group relative rounded-large overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-80">
+          <img src="https://images.pexels.com/photos/14736080/pexels-photo-14736080.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Perfumes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+            <h3 class="font-heading text-2xl text-white font-bold">Perfumes</h3>
+            <p class="text-white/90 mt-1">Not available now</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section id="products" class="py-12 sm:py-16 bg-primary-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <h2 class="font-heading text-3xl font-bold text-neutral-900">New Arrivals</h2>
+          <p class="mt-2 text-neutral-600">Fresh picks just added to Annie’s collection</p>
+        </div>
+        <a href="#" class="hidden sm:flex items-center text-primary-600 font-medium hover:text-primary-700">
+          View all products <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Product 1 -->
+        <div class="bg-white rounded-large overflow-hidden shadow-sm hover:shadow-custom transition-all duration-300 group" data-product-card data-product-name="Cute Beaded Bracelet" data-product-category="Accessories">
+          <div class="relative h-64 overflow-hidden">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAMAAzAMBIgACEQEDEQH/xAAcAAACAwEBAQEAAAAAAAAAAAACAwEEBQAHBgj/xAA9EAACAQMDAgQDBgMGBgMAAAABAgADBBESITEFQQYTUWEiMnEUQlKBkbGhwdEjJDNTkvAHcrLC4fEVYmP/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQIEAwX/xAAkEQEBAAICAgIBBQEAAAAAAAAAAQIRAyESMSJBYRMyQlFxBP/aAAwDAQACEQMRAD8A+rhSJMokyZwnQAqYyZZVO8r0T8ctMfujkzDyX51v458I6k2EP1nU8HfMiqCEwBtK1JyrSdumumgFkGnBpVlbYxw34j2nRYWMVBjeTxzE1rgJkQ3Bq1FzVVRtMO9q6iZYurjJO+0zKr6iZzyy20YY6U7hsgxKIW7GWHTVDpJpEmRVqs6ad4VlTNa50gkZEi52z6zHuOp3NldUqlqqud9SnuJUiLX1tRqhAoq+4ODPn/GHXaXh7p6rRIa5qrikmeD6zG694++y09FG1b7S3diMfX3nnV9e3PUrs3N7WarVc/Mew9B7TRhx7/xm5uaTqey6lR6tR6lZizscsx7kwe047uZON8+80sJnTahpdTtqg5SqrD6gz9A02D01ccMAZ+djkMSpwQCRPf8ApTmp0uzc/eoIfrsI4KtHvAhmCY0r86dOgYhOnCdAOBwwPaXEqKtTL8adjKcnVmmVMyc+Pjlts4Mt4+J1/wBQp0gVUjEoUrui/FVCfQGVbzp1O5XQ5Yg/dJ2jrfodAhTpCleCFxM+7WrqHpchqwRTNWkxxKtp0+lbZZcvUP325lnSe0r0i2VL1CBM+4qEmW6plOqN5OVXjpn1myd5WYEnaXKqgmAtLJkulyJWlmdUXSJbCYxKl4wVTKiWXf1AvftMK1bz7qqxGQglrq9xhSoO54irOiKNi9Q5y25lYoyed+I6gq9aqgcIcYmf+H843qDFupXDHnzDEk4x7TdPTzcrujHzN9BCH7NFocsfpCU8n1MaQj/EGeOJ7n4Tq+d4Z6U+c/3VAT7gY/lPDE3rIDnGd8T2vwI2vwl07/6oyj6BiI4G6YMIwY0r8nEiSIjTOnSYB0Ejv6Qp0nPGZTSscrjemfe37UbqnTVAdtWT39owdYdm2UADtmJ6tZ+dRepTYrURcqZhr0u9qEVB1AoG3wEEw+OunscPjni+qodao6sVcp7niXBfWzLqp10cex3nyI6Q6pquOouFPooif/h6LkIt7cNn7oO5lWdKy4cH2Hn06g+BwfXeKcZMpdI6RbWNElC+s8lnJyZdb4Ricq4er0Q67zgonM28FnwIoYarhRMHql0EDDO8tdSvBTQ74xPmqzvdVdsnMo1fS13cDOcZmxd0/LsGAHaH0+zFPBI3jeoD+wYe0qJy9PGOogr1GuD+ImJYzQ8Q0vK6vUzw28zSZunp5mXumUvlLflJXfA/OcowgHvIQ7j6Rk6g2Lhfrie0f8P9vCdmPd/+szxSmQKoJ7HM9t8CBl8K2WsfEdZP+to4G8YMIwI0tCSJEmI0yZEmAdOnToAFbT5ZLj4RzM42dTSPsrnHIHIx7Q/EF2tl0i5rscBaZmX/AMPeo1H6eenXbE3VoqEk/hcagPyzj8pn58f5Rq/5+W49Lh6bf3DrrBCeucTTs+krQXJxn1muGUAYi6lZQMCZ5jGq8md6I8rTziJq47mdXuRnmZd3fKmRkSaJKdWdVPO0zbzqC00OG/SULu/ZiQpMoMlSs2d5O3SQutVe6q53x6GaHT7TByVhWlicgkTZoUNK8R6K0pKeldpTvl+EgTUqLpEzrn4ifWVE308w8cWvl16dYA4zgmfLz0fxrZGt0uo4GWX4v0nm4M2cd3iwcs1kdn4RATYkiG2yJjvAXhp0cgbap754com36DYUmGG8hWI9yMn954KhQVkNVdSBgWHqM7z9D24021Fc5wijP5RwUZgwjBjS0Z0iSIjTJkThAJnTp0A+e8WIL0W3St8XT/2ntTG7fw2mf0rNpTu+sU1V610TVC5IyrPimP8AQq/nmPv2q1ftd4pxUrkWtodPy5OC2P8AfE0/siivRtUXTSp7keiqulR+v7GKzapdFWPjHpt07UWulo3CHDUquzAj9xLtTqHmAGiPMVhkMozPGvEXR7iv4pu7dVAXUC1Q8L2nq/h61+y9Js7cKVFOkFAJyRgTFy4zH1W7izyym6ms11W4XQPcyjWs6h3Zsze8vMHyJw3XeV8+LIk7jMt0bPSBsJq/Z8bwlpYjxh2q9ChplsJhYa08SXGBLQpXHBmdUGpj6zSuODKIXLmAZfVbQVrV1IB1AjeeOX1BrW8q0WGNDH9J7xcUs0p5Z446Y1G7W8Vfhb4X/kf9+00cWWumfnx3Nx8zUOw+gkJyw9oT/OfygLwfpNDGWfvT9AdFq+f0axrf5lvTb9VE/P7cz3Twg/meF+lt6WyL+gx/KOCtcyJJgxpaMmQJI4iOJnThOiCZBGoFcZBGIt7imuwOs+g3gYuLj/8ANfY7yMuSYumPHlko1EpnqNJ6jYp2wyFXf4zt/AZ/WE9au5Y0U0Z3LHc/SX6dkqLsBJejhTgb4nDPluumnDixnt8vVtTWuHLHVlgG+HOs+/6T6G3p/BKtKmquaRYBnXVjO+M7zTt02mLG77rRbJNRK0owUo1FjABOukbVjSEHywOZYYCARHo9lYMXUG0cRE1jtGJVG4lamvxx9XcyKSfFkwPaaiaqeJ811+wW6tnUrj9J9aVym0xesDSjIi6mPIHYf13j349lrceN9YsmsroYz5TfLk7j2MzH+9kT0zqPRxcU6lJx5i6h/AH+onxPVuhXVozuiF09huBNXHyTKMfJxWemQeZ7f4JGPCfS8/5P/cZ4eJ7p4QGPC/Sx2Fsn8RmdY41rmDmEYBlJXDcoPlDH8pC3LO6qlI5J7maItEHAEHyFRmqgYKIzCZZyZNv6WEjLe5rm5qCkFFJTpyRnJ9YQVqp/tKjEemdpcFhppKBxEPb1KZys55Z5bdMcMYfQoKOBj8pbVczPp12Q4aXaddWHMlVh2gRVUIqMXIUY5Jjgdoq4oU7mmUrLkcjeF9JntnG3SotNnXPxgau6gZOB6ZzLqghsMSSRuAOw7wEQKpTgcc8YMcpWrTOGIYZGVOMGcJPtdGsKJ16Ml/hCgbngnj8o4ckHYjsZcy2kLRZjiM9othGZTHaVKrS242lNxlj7RiK+nMYi4XJhYUEAkDPc8QVqM+k26sHDHLnGMReU+jsM1rTCVG+NS2kKp3b/AMbSpVt/LRqpALnOB6S3TorQLVHIZiSdRHqc4A7cwawLAZHxVNgPwiLX3RGOLQYzz9YivYI4OVE+g8gBMYizQEvGahV5v17whQuS1W2Ao1h3A2J9xPrvDQFHollbMy+bQoLTcDsQJer2w37+xmVXs2pt5lFilQcMDvO2PJcXLPhmXcbRMiZlt1PBFO8GluNYGAfrNEHUMqQR6iaccvLuMeWNxuq+pxjtF3IxbVsd8KI9RmKuf8FR61Af0mdro1+UDtJKKw3EFeBGCBqtWzRuOZTe1emcpNQ5HEg78znYuVlJWdDh477SCCOc9sy3VoK4+USs1nj5ZNxulbxJpVGQnZC2SF1HIX39yMxiYosoTZcYIiHt2Wvp4JGQBHFGKkGccd6VqLRCVBgjIPMW1HBYo/zc5lO0ug5KbhgcbjmX1faVJMu02aLHnKRqXYDn1geawCl6b7tggDgZO/7frLS4hYHPePw/JbZz1qhRtNCpnsScfylcpcOQwVKZxjffJ9cTUcZ5PMXpUAnHEPD+xtRpWdNQuvL6eNUshQukL3OBtCqutMamI44ESr1dYq5Csu6Kex9Y7qT4nq0hCaxFSp8KrwB/GHQzWqtVPyjYRLqwprRTJ0ga2xtH0nVFCrwJMu6ZxUGAUkGsBFvcCddlql1Ke8qVaY3ztHPWJOwMSy1X7bQGmfcWyODn9pTFtWTajXqIvorYmx9mfkicbfHMcFkvt9aDFXXy0fqTGxd181L2T95bkJeBGCJQ7QwYbMZgzszswJI4kcTpB3gatcqwK1QvynJOdyP6R6orrqTcEbQl55xkgH6RGsW109BXD0tWEceuM4nL9uStpa0UsWxlj3iXIpMQxwPxdjLeqVq4WpWp086wAWcY49P6xZST0JR0mBGRuPWMztEigqnKMVjKdKszgBgQTjiG6aGlfNWo2mgms52PYxoTWSapyASNI45jSEddJUafQjaExuQ3plWq1Ky+ZUXByfyh1coud8y9VqUqCam27BR3+kTSpkv5tUgMflTkARXHXUPyVLenUCMwZg1T5sHmQLd5pKqKABjaQXX0lzCRPnVD7Ke5hC2XOTLLHaIcngGPxh+VSKCA9oRpr93EBQx7xy09t5UTaFqYCxKWjVcsDjfEssPaUr6/NpVWmqFvhBJEeom2/TbibneuB6KsZyQPWJqNqvavsQP4RW9HJ2NeIcGTJUmSIIky5UpnSJ0AmC1AVh5WB8Ww+smTmK47gVwzUarUK+zqcBjw0dIdEqArUG0Gtbtb1AtrWFWnjh+x+s5d49HtJkozIwamQHG4i6a3bhtFsCUHxYbYRYe4YjSiDPdm4j8vwDEUogDMWPJPG5i61ylNdiXfsg5MK6tq61fLqXKkY1Ypf1nJSSlTamoG5BJO5j+V9CWFUabFjUrBWqEYAP3fpGhT6mMA98yZWOMhWk6NWwglI8wGlkSRB0xpgGAcoA7RgO0VmFqxADAyceu0zNq9WrUOcFyB9Bt/KX3qaKVSp+FT+spWyaaQEQbdPeqmPxCVaPxVq7+tRh+hx/KWqH+MmPXMrWYzRDfiJb9TmR9Kns2TJxOxFDcJ06QZUJMmCIUonTpM6BOkTjIgE62GrDMNXIXvAIAwIRkYiMHE7vJIg43gBTpAnGMkEwTCgtAwNFnMIwSYtnpGcSNWZDRbHY7xbGnXT4tUH+bU3+gkIcKPeKvW/vNKl2pUgSPdv/UJXyB29orTkbVuf7QH0B/aVrI/3al/yiWLb58eqn9pWsjm1o+6CL6L7WZMgcToxtEiSZEA6EDBk5lSijnQczsxpTIkAyYG6dOnQCCIOIUgwIPEnO0gwe0DcTBaSYJk7UAwDDMAxADHaBTXXWRfVoTnaAH8qjXrfgp7H3PEJ7F6ikannXNet2eocfQbD9ozVE0l0UwB2EktFb2vT//Z" alt="Cute beaded bracelet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-neutral-400 hover:text-red-500 transition-colors">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+              <button data-add-to-cart data-product-name="Cute Beaded Bracelet" data-product-price="1500" class="w-full py-2 bg-neutral-900 text-white text-sm font-medium rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="text-xs text-primary-600 font-semibold mb-1">ACCESSORIES</div>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Cute Beaded Bracelet</h3>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-neutral-900 font-bold">₦1,500</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Product 2 -->
+        <div class="bg-white rounded-large overflow-hidden shadow-sm hover:shadow-custom transition-all duration-300 group" data-product-card data-product-name="5k Girly Essentials Package" data-product-category="Bundle">
+          <div class="relative h-64 overflow-hidden">
+            <span class="absolute top-3 left-3 bg-primary-500 text-white text-xs font-bold px-2 py-1 rounded-small">BUNDLE</span>
+            <img src="data:image/jpeg;base64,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" alt="5k girly essentials package" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-neutral-400 hover:text-red-500 transition-colors">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+              <button data-add-to-cart data-product-name="5k Girly Essentials Package" data-product-price="5000" class="w-full py-2 bg-neutral-900 text-white text-sm font-medium rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="text-xs text-primary-600 font-semibold mb-1">BUNDLE</div>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">5k Girly Essentials Package 🛍️❤️</h3>
+            <ul class="mt-2 text-xs text-neutral-600 leading-5 list-disc pl-5 space-y-0.5">
+              <li>1pc of notebook</li>
+              <li>2pc of pimple patch</li>
+              <li>1pc of beaded bracelet</li>
+              <li>5pc of stickers</li>
+              <li>1pc of lipgloss</li>
+            </ul>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-neutral-900 font-bold">₦5,000</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Product 3 -->
+        <div class="bg-white rounded-large overflow-hidden shadow-sm hover:shadow-custom transition-all duration-300 group" data-product-card data-product-name="10K Big Girl Package" data-product-category="Bundle">
+          <div class="relative h-64 overflow-hidden">
+            <span class="absolute top-3 left-3 bg-primary-500 text-white text-xs font-bold px-2 py-1 rounded-small">BUNDLE</span>
+            <img src="https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=800" alt="10K Big Girl Package" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-neutral-400 hover:text-red-500 transition-colors">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+              <button data-add-to-cart data-product-name="10K Big Girl Package" data-product-price="10000" class="w-full py-2 bg-neutral-900 text-white text-sm font-medium rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="text-xs text-primary-600 font-semibold mb-1">BUNDLE</div>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">10K Big Girl Package</h3>
+            <ul class="mt-2 text-xs text-neutral-600 leading-5 list-disc pl-5 space-y-0.5">
+              <li>1pc of sunset lamp</li>
+              <li>1pc of sleeping mask</li>
+              <li>1pc of beaded bracelet</li>
+              <li>1pc of pimple patch</li>
+              <li>10pc of stickers 🛍️❤️</li>
+            </ul>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-neutral-900 font-bold">₦10,000</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="bg-white rounded-large overflow-hidden shadow-sm hover:shadow-custom transition-all duration-300 group" data-product-card data-product-name="Pearl Handchain" data-product-category="Accessories">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.pexels.com/photos/10350772/pexels-photo-10350772.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pearl handchain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-neutral-400 hover:text-red-500 transition-colors">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+              <button data-add-to-cart data-product-name="Pearl Handchain" data-product-price="2500" class="w-full py-2 bg-neutral-900 text-white text-sm font-medium rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="text-xs text-primary-600 font-semibold mb-1">ACCESSORIES</div>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Pearl Handchain</h3>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-neutral-900 font-bold">₦2,500</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="bg-white rounded-large overflow-hidden shadow-sm hover:shadow-custom transition-all duration-300 group" data-product-card data-product-name="Silk Sleep Mask" data-product-category="Self Care">
+          <div class="relative h-64 overflow-hidden">
+            <span class="absolute top-3 left-3 bg-secondary-500 text-white text-xs font-bold px-2 py-1 rounded-small">NEW</span>
+            <img src="https://images.pexels.com/photos/3738349/pexels-photo-3738349.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Silk sleep mask" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-neutral-400 hover:text-red-500 transition-colors">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+              <button data-add-to-cart data-product-name="Silk Sleep Mask" data-product-price="3200" class="w-full py-2 bg-neutral-900 text-white text-sm font-medium rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="text-xs text-primary-600 font-semibold mb-1">SELF CARE</div>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Silk Sleep Mask</h3>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-neutral-900 font-bold">₦3,200</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="bg-white rounded-large overflow-hidden shadow-sm hover:shadow-custom transition-all duration-300 group" data-product-card data-product-name="Mini Perfume Oil" data-product-category="Fragrance">
+          <div class="relative h-64 overflow-hidden">
+            <span class="absolute top-3 left-3 bg-primary-500 text-white text-xs font-bold px-2 py-1 rounded-small">BESTSELLER</span>
+            <img src="https://images.pexels.com/photos/1961792/pexels-photo-1961792.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mini perfume oil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-neutral-400 hover:text-red-500 transition-colors">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+              <button data-add-to-cart data-product-name="Mini Perfume Oil" data-product-price="4500" class="w-full py-2 bg-neutral-900 text-white text-sm font-medium rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="text-xs text-primary-600 font-semibold mb-1">FRAGRANCE</div>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Mini Perfume Oil</h3>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-neutral-900 font-bold">₦4,500</span>
+              <div class="flex text-yellow-400 text-xs">
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-10 text-center sm:hidden">
+        <a href="#" class="inline-flex items-center text-primary-600 font-medium hover:text-primary-700">
+          View all products <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section id="best-sellers" class="py-12 sm:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <h2 class="font-heading text-3xl font-bold text-neutral-900">Best Sellers</h2>
+          <p class="mt-2 text-neutral-600">Top picks our customers keep re-ordering</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Gold Layered Chain" data-product-category="Accessories">
+          <img src="data:image/jpeg;base64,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" alt="Gold layered chain" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">ACCESSORIES</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Gold Layered Chain</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦3,800</span>
+              <button data-add-to-cart data-product-name="Gold Layered Chain" data-product-price="3800" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Butterfly Charm Necklace" data-product-category="Accessories">
+          <img src="https://images.pexels.com/photos/9428785/pexels-photo-9428785.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Butterfly charm necklace" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">ACCESSORIES</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Butterfly Charm Necklace</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦4,200</span>
+              <button data-add-to-cart data-product-name="Butterfly Charm Necklace" data-product-price="4200" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Crystal Beaded Anklet" data-product-category="Accessories">
+          <img src="https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Crystal beaded anklet" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">ACCESSORIES</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Crystal Beaded Anklet</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦2,800</span>
+              <button data-add-to-cart data-product-name="Crystal Beaded Anklet" data-product-price="2800" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Satin Scrunchie Set" data-product-category="Hair">
+          <img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Satin scrunchie set" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">HAIR</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Satin Scrunchie Set</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦1,800</span>
+              <button data-add-to-cart data-product-name="Satin Scrunchie Set" data-product-price="1800" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Hydrating Lip Gloss Duo" data-product-category="Beauty">
+          <img src="https://images.pexels.com/photos/2533266/pexels-photo-2533266.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hydrating lip gloss duo" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">BEAUTY</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Hydrating Lip Gloss Duo</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦3,500</span>
+              <button data-add-to-cart data-product-name="Hydrating Lip Gloss Duo" data-product-price="3500" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Mini Journal Pack" data-product-category="Stationery">
+          <img src="https://images.pexels.com/photos/1766604/pexels-photo-1766604.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mini journal pack" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">STATIONERY</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Mini Journal Pack</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦2,200</span>
+              <button data-add-to-cart data-product-name="Mini Journal Pack" data-product-price="2200" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Aesthetic Sticker Set" data-product-category="Stationery">
+          <img src="https://images.pexels.com/photos/6069042/pexels-photo-6069042.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aesthetic sticker set" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">STATIONERY</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Aesthetic Sticker Set</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦1,200</span>
+              <button data-add-to-cart data-product-name="Aesthetic Sticker Set" data-product-price="1200" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Pimple Patch Pack" data-product-category="Skincare">
+          <img src="https://images.pexels.com/photos/4046718/pexels-photo-4046718.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pimple patch pack" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">SKINCARE</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Pimple Patch Pack</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦2,500</span>
+              <button data-add-to-cart data-product-name="Pimple Patch Pack" data-product-price="2500" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Rose Quartz Face Roller" data-product-category="Skincare">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBw8PDw8PDw8PDw0PDQ8NDQ0PDw8NDQ0NFREWFhURFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OFQ8QFSsdHR0rKy0tLS0tLS0tLS0tLS0tLS0tLS0tKy0tLSstLS0tLSstLS0tLSstLS0rLS0tKysrLf/AABEIAKgBLAMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAABAgADBAYFB//EADwQAAIBAgQDBgQDBwIHAAAAAAABAgMRBBIhMQVBUQYTImFxgTKRobEUQlIHcoLB0fDxI2IWJDNTc6Kz/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAhEQEBAAICAQQDAAAAAAAAAAAAAQIRAzEhEiJBUWFxgf/aAAwDAQACEQMRAD8A4SxLD5SWPM6ksSxZYFgpUhrBsGwAsFIKQbALYKQ1g2ASwyQyiHKAqQVEdRCogJlDlHyjKIFdg2Ov4H2WhWw8atVyUqico2dsseT99zx+McHlh5b5qb2lazT6Mm2/RdbeTlColiiNlDCpRDlLcoVECrKHKW5Q5QKcoVEuykyFFWUOUtyBUAKcg8YFsYFkaZBVGBZGmXRplkaYFMYFigXRplipgUKA6gXqmMqYFCgOqZeoDKBRxCRLDWDYBLESHsHKAiQco6iGwCWCkMkNYBLBSHyhUSBFEbKOojKIFaiNlHUS/D4WdRtU45nGLm1dRSSst3otWl7hSYTB1K0slKEpy6RV7Lq3yXmzpuH9iKsrOtUVP/ZBZ5e72X1L/wBnUnGWJzZG2qNkszjo6mt2lffod3+PnayaiukUo/Y6Y4yzdLtg4fw1UqcKalJxhBQWa17JWV9CjHcLoVU4zWZPdXa+pvq4jR9djG6ll5mrJ9NS5fbnMV2Pou/d1KkHyzZZx/k/qcxxDASoVJU5NNqzTWzTV0z6P3ytqcX2ip/iMZHu6kotqnS8KhOnmu9Wmru11s1sYykTTxFEOU9vivBlh6cW5Zp3pqdtIJyT252ujzFAxsyxs7UZA5DQoDKAZZ8ge7NCgMqYGZUxlTNKpjKmBnVMtjTLo0y2NMClUyyNMuUCyMAqlUx1TLlAeMAKFAdQL1TGUCooVMbIXKA3dkV89sSw9gpBCZQ5R7BsUJYliyxMpAiiMojqIyiAiiMojqIyiAiiNlLFAdQCqVAuoycXdNpNOMrWu0/Xo7NeaQ6gMoA6NhZVabzUpSvb4qSeZrTSVLV/LOtLto9PD9pK9lfJUjykufXWLsYMNhnUnGC3k7Xey8z0sfw6lC7nKed2vWjKPetpWV9LS32lmXyG9OuGFz6O+0dR/k/93b7G7hfEXWzKTySWyVnddbs5Ghi13ndytq7QmllUtG0muTtF8+T20v6roThCE4zcJ1HNRy2c401o5a6au6Wj+F6E3s1ljlrJ7fEOI0qWk251GvBTj46kuWi2S1WrslfVnmdn6TeJzyioWjOpGCebLqo+J9fFty130a82WIhSu0vFJ+KTblUlLq29Wauy3EM2KknzpSs/4omXq9M09Ttqr08+ycMsvJ/lfzS+Z4NHxRjL9UVL5q52PGMMqlJp9DlKFLI5Un+XWHnDp7bfI186cOabxn4LkGVM0KmOqZXmZlTGVI0qA6pgZlTGVM0qBMgVTGBZGBZkHjECtQHUC1QHUAipQHUCxRGUSiuMRspYohygV5Q5SxIOUK+cJDWHSCkRCWDYewVEKRIKiWKIygAiiMolsYDqAFKgWRgWqBZGmBUoDqBcqY6pgUKA6pl6pjqmEJhpunJSS1V/sZOJ43OnmdvI9FUzJxPAucXKCvNK9v1Lp6ksejg5ZjdVT2CzS4thbq9OcpqcJJOLj3ctGufIxdn816kZSk8uMxNFZpOXhi9I68tHp5sbs3Tk8TGfwygr05RbUo3aT9NNDXxLCumm4+FRrymsqSSm5ayt1fPqJPa78nuy/mmbieHaq/7ZxTXrs/78yzhkXSqwqLlo/wB1/wB/Q3U3HE0lLRVINZl0fP2a19vI9TD8HdtWZqYZax1e49dV4zgranj8YwTTVWK1jq11XNG/hlHu5ZL7aroetiMMpR25DtnKxytNJpNbNXRYoCun3NXu38E23Dynu17/AH9TVkNy7eXLHV0pUBlEtUA5QyqUQ5S3KFRCqco8YFqgMolQiiOojKIyiAiiGw9g2ARIawbEAliWCQD54kMojqI6iRVagMoFqgWRgBUoDRgXqA8aYFUYDqBdGBZGmBTGmWxpl0aZbGmEURpjqmaFAKpgUqmMoF6pjqAF2CwSavJeiFxWCcXeKWXmr+JFmHxsYtQlo1t5myU4vfS+ubb6mJu16ccJY5yhgu7xHeJeCcXfyndP+TK+007Ua+nwzi9t7zj/AFPQxeNiqiildNuzejcVFu/+RMelUVW0U1NRlfnsn/I3vxY6Y42Wbcz2bxHdyc6nxS0Ub6JX5o7XA41VLeumpxdbC5WrLdnQcDdssn7dWc9uuWM7dLiaCSzJLMlf18jbhJ54rzRTTjmjmlstlfd9SzBaL3dvQ1O3nvTzOPcPU1p8S1TWjTWzPOwlXOmnpOPhmvPr6M6TFeJNnJ4ipkxlJf8AcUqcunwuS+sV8x1WMpvH9N+UOUtsTKbcFaiNlHsSwC2CkNYNgFSCGxAAEhAIAIAIQgAOJjAsjAtjAsjAiqowLIwLIwLY0wKowLI0y6NMtjAIpjTLIwL40x1TAqjTLFTLIwLFAClQHUC6MBlAClQGUC5RDYow47AqrBq7jJawmr3i/wChzy45icPmo1Up5ds2kl5p80d5hnGyX92KeL8Po1YqM4wnF8pLVej5GL5evi9vivnWA4nOvi4LaCzZurbg0lf3v8jq6dJ3Svr3dNeulrmeh2Xp0akKlKbjGM1Jwmr5lzSlz9z2K6V7pbU735Jo1J4rrnn5mnjcZw1ssY7yfyW7LuFRV4RXWz8luZvxaqZqvJLu4X5vm/t9Tf2cjmlKXJJpevNnGFuo6V8kuSSSNFNGan8RqjsdcXnyrNXaS00fNcji+0E8tahP9Nem36Zlf6M7HF+hwvay+WXlqmMuzF1ViWDTlmSl+pKXzVxjTzqwjWIALEsEgAIEAEAQgEAEAEAEAHORpjqBfGmPGBFVRplsaZbCBbGARRGBaoFigWRgBXGA6gWqI6gBVGBYojqIyiUJlColiiSwCZQ5R7BsB4ONrVqM7R1jvB9V0E/4lyZY1qd1J2WXe/VdD2sbhVVhb8y1g+j/AKHKYjA+K8/j+GMFrk638zFmunr4s5lPLXjOMxqunCEp5FUUsstEne1/U96VTRJ7NNfU4DGp0pJJXnfNblFLmzpqnFU6fD5QjmWNliFFSeXulSWZ5t7tpPY1he2+STw5yWIcYqGySskdj2Th/pNnG8RWWvOHOM2r/U7ns1TaoWfPX2scovJ09qii7VCUkO3ZanXF5cmPGS09jiO1EbxkdljJXXU43tM1lfIZNYui4PPNhsPLm8PSb9ciua7GHs+v+Uw3/gh9j0LFcL2WxLBsQAWAEAAAMKwAwBIBABABABIB58YDZC6MBlAgrjAsUCxQHUQK1AdRHUQ2AVRHsFIYoCQbBIESxLBIACBIADJjMOv+oks1sr81yNgs5JJuTSileTbSSXncWbXG6u3nPgMJRfOcl4pc5O32PCwXD6yw3D1OCi+H16tXE3eqp1KXwrlezvq0rcz1aXF6lWXd4JJ082X8XUT7mHVQW9R7+Wh0dGko02m8zldzbS8Tatt0skrGOnq9W/NfNOKyjPEKpF+GqoTT0aacVrpyZ9D4TTtSh+6jgMbw61aSpRcVGTcYTu6N227KS8VNNvpJdEjseEccorJQrRnhqzahBVbSo1XslCrHwtvlF2l5GJHXk6j3YKxXiJPkXzireZjqt9b/AHOkunnebjZnGdpKuljrsbBtvT6nJ8fw7av5E2sjruCpfhcNbb8NR/8AnE2nldla+fBUHzjB0mujg3H7JfM9U2897AAzFsBAWCAAMVjMVgAhCAQASAAgSAKoDqIyQ1gFSGUQpBACRLDECJYlgkAlgkIBCEIBCEIADyOO4ilHLDFRisJUcFKrNf6UZ3l4aj2jFvJq7Lle0mn64JRT0auuaeqCy6p+FUadZNQnSyQSs004eitfXY3VKKjzv6I87CwhBtJKEXraKyrN109jS6q6/U3NadIadNPRxTXRpHhcTqYaarYV0Jd80ownGHhu4qUWm7Xs2tr7dUehi+IU6dlKSu9lrd26HiUsTfEuqk0nZa72Ssc87HbB1VO8acFJ+JRWbmr22MtWYrqt6ib+SMs1lxB4fEKV0z26r+Z5OMe5lqMnY7Fd3UqYaT0qN1qX76Vpx+ST9mdcfNOIznSlGrB5Z05qcH0ktfkfQeFY6OJoU68NqkbtbuMtpRfo017HTGuHJjq7ahRgFcysAWAKDFYWBgAhCAQhCAQgAgXBJYNggBCQAECQCBAECEIQCEIQCEIQAECAAECQDJxLCd7Ta/OvFTfSXT0exz+Em0/Fo72tzT6HVni8SwuWrnXw1N/Kov67/MzZ8uvFl8PXwsrRXO626CTqdSnDysrPoJXkR0qnEzszBiNVc0VnfUyzloSq53i0L3Nn7P8AiDp1Z4Wb8FW9WjflVS8UfeKv/C+oMdTueRilKk41IO1SElOD6STuhKmWO4+ptgMnCMdHE0KdeOinG7j+ia0lH2aZrZ0ecrAwsDADFYQMAEIQCEIACEuQgGkICBBIQgEIQgBIQgEIQgEIQgEIQgVCEIEQgCAEqxVHPBx57x8pLYhARko6pX/wPVp3RCGHpYK0bXRjqgIKkYMTG7PK4lTugkMttf7P+Jd3XnhJPwVr1KV+VaK8SXrFX/g8zv5EIdI8+fZRWQhWQYpCAAhCAQASAAgSAf/Z" alt="Rose quartz face roller" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">SKINCARE</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Rose Quartz Face Roller</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦4,900</span>
+              <button data-add-to-cart data-product-name="Rose Quartz Face Roller" data-product-price="4900" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Sunset Mood Lamp" data-product-category="Room Decor">
+          <img src="https://images.pexels.com/photos/7235644/pexels-photo-7235644.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sunset mood lamp" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">ROOM DECOR</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Sunset Mood Lamp</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦8,500</span>
+              <button data-add-to-cart data-product-name="Sunset Mood Lamp" data-product-price="8500" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Vanilla Body Mist" data-product-category="Fragrance">
+          <img src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vanilla body mist" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">FRAGRANCE</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Vanilla Body Mist</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦5,200</span>
+              <button data-add-to-cart data-product-name="Vanilla Body Mist" data-product-price="5200" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Cozy Candle Jar" data-product-category="Room Decor">
+          <img src="https://images.pexels.com/photos/3361489/pexels-photo-3361489.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cozy candle jar" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">ROOM DECOR</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Cozy Candle Jar</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦4,600</span>
+              <button data-add-to-cart data-product-name="Cozy Candle Jar" data-product-price="4600" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Makeup Pouch" data-product-category="Essentials">
+          <img src="https://images.pexels.com/photos/264822/pexels-photo-264822.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Makeup pouch" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">ESSENTIALS</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Makeup Pouch</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦3,000</span>
+              <button data-add-to-cart data-product-name="Makeup Pouch" data-product-price="3000" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Phone Charm Beads" data-product-category="Accessories">
+          <img src="https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Phone charm beads" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">ACCESSORIES</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Phone Charm Beads</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦2,000</span>
+              <button data-add-to-cart data-product-name="Phone Charm Beads" data-product-price="2000" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-primary-50 rounded-large p-4" data-product-card data-product-name="Self-Care Night Bundle" data-product-category="Bundle">
+          <img src="https://images.pexels.com/photos/4465124/pexels-photo-4465124.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Self care night bundle" class="w-full h-56 object-cover rounded-large">
+          <div class="mt-4">
+            <p class="text-xs text-primary-600 font-semibold">BUNDLE</p>
+            <h3 class="font-heading text-lg font-bold text-neutral-900">Self-Care Night Bundle</h3>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-neutral-900">₦12,000</span>
+              <button data-add-to-cart data-product-name="Self-Care Night Bundle" data-product-price="12000" class="px-4 py-2 bg-neutral-900 text-white text-sm rounded-small hover:bg-neutral-800 transition-colors">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section id="values" class="py-12 sm:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="p-6 rounded-large bg-primary-50">
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary-600 mx-auto mb-4 shadow-sm">
+            <i data-lucide="truck" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-neutral-900 mb-2">Fast Shipping</h3>
+          <p class="text-neutral-600">Get your aesthetic goodies delivered to your doorstep in no time.</p>
+        </div>
+        
+        <div class="p-6 rounded-large bg-secondary-50">
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-secondary-600 mx-auto mb-4 shadow-sm">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-neutral-900 mb-2">Secure Checkout</h3>
+          <p class="text-neutral-600">Shop with confidence using our encrypted payment systems.</p>
+        </div>
+        
+        <div class="p-6 rounded-large bg-primary-50">
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary-600 mx-auto mb-4 shadow-sm">
+            <i data-lucide="smile" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-neutral-900 mb-2">Happiness Guarantee</h3>
+          <p class="text-neutral-600">Not loving it? Return it within 30 days for a full refund.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter" class="py-12 sm:py-16 bg-neutral-900 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-primary-600 rounded-full opacity-20 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-secondary-600 rounded-full opacity-20 blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="font-heading text-3xl font-bold mb-4">Join the Annie Club</h2>
+        <p class="text-neutral-300 mb-8">Subscribe to get 10% off your first order, plus exclusive access to new drops and sales!</p>
+        
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3" method="POST" novalidate>
+          <input type="email" name="email" maxlength="120" placeholder="Your email address" class="flex-1 px-5 py-3 rounded-small text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500" required aria-label="Email address" pattern="[a-z0-9._%\-+]+@[a-z0-9.\-]+\.[a-z]{2,}$">
+          <button type="submit" class="px-8 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-small transition-colors" aria-label="Subscribe to newsletter">Subscribe</button>
+        </form>
+        <p class="text-neutral-500 text-xs mt-4">We respect your privacy. Unsubscribe at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-white border-t border-neutral-200 pt-12 sm:pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div class="col-span-1 md:col-span-1">
+          <a href="#home" class="flex items-center gap-2 mb-4 nav-link">
+            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center text-primary-600">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <span class="font-heading text-xl font-bold text-neutral-900">Shop with Annie</span>
+          </a>
+          <p class="text-neutral-500 text-sm mb-6">
+            Your daily dose of aesthetic essentials. Bringing joy to your space one item at a time.
+          </p>
+          <div class="flex space-x-4">
+            <a href="https://www.instagram.com/shopwithannie" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-neutral-400 hover:text-primary-600 transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="https://x.com/shopwithannie" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="text-neutral-400 hover:text-primary-600 transition-colors">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.facebook.com/shopwithannie" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-neutral-400 hover:text-primary-600 transition-colors">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+          </div>
+          <div class="mt-5 space-y-1 text-sm text-neutral-500">
+            <p><a href="tel:+2348082495002" class="hover:text-primary-600 transition-colors">+234 808 249 5002</a></p>
+            <p><a href="mailto:hello@shopwithannie.com" class="hover:text-primary-600 transition-colors">hello@shopwithannie.com</a></p>
+            <p>Ogbomoso, Oyo State, Nigeria</p>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-neutral-900 mb-4">Shop</h4>
+          <ul class="space-y-2 text-sm text-neutral-600">
+            <li><a href="#products" class="hover:text-primary-600 transition-colors nav-link">New Arrivals</a></li>
+            <li><a href="#best-sellers" class="hover:text-primary-600 transition-colors nav-link">Best Sellers</a></li>
+            <li><a href="#categories" class="hover:text-primary-600 transition-colors nav-link">Room Decor</a></li>
+            <li><a href="#categories" class="hover:text-primary-600 transition-colors nav-link">Accessories</a></li>
+            <li><a href="#categories" class="hover:text-primary-600 transition-colors nav-link">Stationery</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-neutral-900 mb-4">Help</h4>
+          <ul class="space-y-2 text-sm text-neutral-600">
+            <li><a href="#footer" class="hover:text-primary-600 transition-colors nav-link">Shipping & Returns</a></li>
+            <li><a href="#footer" class="hover:text-primary-600 transition-colors nav-link">FAQ</a></li>
+            <li><a href="mailto:hello@shopwithannie.com" class="hover:text-primary-600 transition-colors">Contact Us</a></li>
+            <li><a href="https://wa.me/2348082495002?text=Hi%20Annie!%20I%20want%20to%20track%20my%20order" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">Track Order</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-neutral-900 mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm text-neutral-600">
+            <li><a href="#footer" class="hover:text-primary-600 transition-colors nav-link">Privacy Policy</a></li>
+            <li><a href="#footer" class="hover:text-primary-600 transition-colors nav-link">Terms of Service</a></li>
+            <li><a href="#footer" class="hover:text-primary-600 transition-colors nav-link">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-neutral-100 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-neutral-400 text-sm mb-4 md:mb-0">&copy; 2026 Shop with Annie. All rights reserved.</p>
+        <div class="flex space-x-4">
+          <!-- Payment icons placeholders -->
+          <div class="h-6 w-10 bg-neutral-100 rounded flex items-center justify-center text-[10px] text-neutral-400">VISA</div>
+          <div class="h-6 w-10 bg-neutral-100 rounded flex items-center justify-center text-[10px] text-neutral-400">MC</div>
+          <div class="h-6 w-10 bg-neutral-100 rounded flex items-center justify-center text-[10px] text-neutral-400">AMEX</div>
+          <div class="h-6 w-10 bg-neutral-100 rounded flex items-center justify-center text-[10px] text-neutral-400">PP</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/2348082495002?text=Hi%20Annie!%20I%20want%20to%20place%20an%20order" target="_blank" rel="noopener noreferrer" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 group">
+    <div class="relative">
+      <div class="absolute inset-0 bg-green-500 rounded-full animate-pulse opacity-75"></div>
+      <div class="relative w-12 h-12 sm:w-14 sm:h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-custom hover:bg-green-600 transition-all hover:scale-110 duration-300">
+        <i data-lucide="message-circle" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+      </div>
+    </div>
+    <div class="hidden sm:block absolute bottom-full right-0 mb-4 bg-neutral-900 text-white px-3 py-2 rounded-large text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+      Order on WhatsApp
+    </div>
+  </a>
+
+  <button id="back-to-top" class="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 hidden w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-900 text-white shadow-lg hover:bg-neutral-800 transition-colors flex items-center justify-center" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <div id="search-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/40" data-close-modal="search"></div>
+    <div class="relative z-10 max-w-xl mx-auto my-6 sm:mt-24 bg-white rounded-large shadow-xl p-4 sm:p-6 mx-4 max-h-[calc(100vh-3rem)] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-heading text-xl sm:text-2xl font-bold text-neutral-900">Search Products</h3>
+        <button id="close-search-modal" class="text-neutral-500 hover:text-neutral-800" aria-label="Close search">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="search-form" class="space-y-4">
+        <input id="search-input" type="search" maxlength="80" placeholder="Try: bracelet, bundle, chain..." class="w-full border border-neutral-300 rounded-small px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500" />
+        <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 rounded-small font-medium transition-colors">Search</button>
+      </form>
+      <p id="search-feedback" class="text-sm text-neutral-500 mt-3"></p>
+    </div>
+  </div>
+
+  <div id="wishlist-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/40" data-close-modal="wishlist"></div>
+    <div class="relative z-10 max-w-lg mx-auto my-6 sm:mt-24 bg-white rounded-large shadow-xl p-4 sm:p-6 mx-4 max-h-[calc(100vh-3rem)] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-heading text-xl sm:text-2xl font-bold text-neutral-900">Wishlist</h3>
+        <button id="close-wishlist-modal" class="text-neutral-500 hover:text-neutral-800" aria-label="Close wishlist">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-neutral-600">No saved items yet. Tap the heart on any product to save it here soon.</p>
+      <a href="#products" class="inline-flex items-center mt-5 text-primary-600 font-medium nav-link">Browse products <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+    </div>
+  </div>
+
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/40" data-close-modal="cart"></div>
+    <div class="relative z-10 max-w-xl mx-auto my-6 sm:mt-16 bg-white rounded-large shadow-xl p-4 sm:p-6 mx-4 max-h-[calc(100vh-3rem)] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-heading text-xl sm:text-2xl font-bold text-neutral-900">Your Cart</h3>
+        <button id="close-cart-modal" class="text-neutral-500 hover:text-neutral-800" aria-label="Close cart">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="cart-empty-state" class="text-neutral-600">Your cart is empty. Add products to see them here.</p>
+      <div id="cart-items" class="space-y-3"></div>
+      <div class="mt-5 pt-4 border-t border-neutral-200 flex items-center justify-between">
+        <span class="text-neutral-700 font-medium">Total</span>
+        <span id="cart-total" class="font-bold text-neutral-900">₦0</span>
+      </div>
+      <button id="cart-checkout-button" class="mt-4 w-full bg-primary-600 text-white py-3 rounded-small font-medium hover:bg-primary-700 transition-colors disabled:bg-neutral-300 disabled:cursor-not-allowed" disabled>
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <script>
+    'use strict'; // Enable strict mode
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuButton.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    const backToTopButton = document.getElementById('back-to-top');
+    const searchModal = document.getElementById('search-modal');
+    const wishlistModal = document.getElementById('wishlist-modal');
+    const cartModal = document.getElementById('cart-modal');
+    const openSearchModalButton = document.getElementById('open-search-modal');
+    const openWishlistModalButton = document.getElementById('open-wishlist-modal');
+    const openCartModalButton = document.getElementById('open-cart-modal');
+    const closeSearchModalButton = document.getElementById('close-search-modal');
+    const closeWishlistModalButton = document.getElementById('close-wishlist-modal');
+    const closeCartModalButton = document.getElementById('close-cart-modal');
+    const searchForm = document.getElementById('search-form');
+    const searchInput = document.getElementById('search-input');
+    const searchFeedback = document.getElementById('search-feedback');
+    const productCards = Array.from(document.querySelectorAll('[data-product-card]'));
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartEmptyState = document.getElementById('cart-empty-state');
+    const cartTotalElement = document.getElementById('cart-total');
+    const cartCheckoutButton = document.getElementById('cart-checkout-button');
+
+    const openModal = (modal) => {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+    };
+
+    const closeModal = (modal) => {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+      const allModals = [searchModal, wishlistModal, cartModal].filter(Boolean);
+      const hasOpenModal = allModals.some((item) => !item.classList.contains('hidden'));
+      if (!hasOpenModal) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    };
+
+    if (openSearchModalButton) {
+      openSearchModalButton.addEventListener('click', () => openModal(searchModal));
+    }
+    if (openWishlistModalButton) {
+      openWishlistModalButton.addEventListener('click', () => openModal(wishlistModal));
+    }
+    if (openCartModalButton) {
+      openCartModalButton.addEventListener('click', () => openModal(cartModal));
+    }
+    if (closeSearchModalButton) {
+      closeSearchModalButton.addEventListener('click', () => closeModal(searchModal));
+    }
+    if (closeWishlistModalButton) {
+      closeWishlistModalButton.addEventListener('click', () => closeModal(wishlistModal));
+    }
+    if (closeCartModalButton) {
+      closeCartModalButton.addEventListener('click', () => closeModal(cartModal));
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach((overlay) => {
+      overlay.addEventListener('click', () => {
+        const modalType = overlay.getAttribute('data-close-modal');
+        if (modalType === 'search') closeModal(searchModal);
+        if (modalType === 'wishlist') closeModal(wishlistModal);
+        if (modalType === 'cart') closeModal(cartModal);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeModal(searchModal);
+        closeModal(wishlistModal);
+        closeModal(cartModal);
+      }
+    });
+
+    const formatCurrency = (value) => `₦${Number(value).toLocaleString('en-NG')}`;
+    const whatsappBaseNumber = '2348082495002';
+    const apiRequest = async (url, payload) => {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      let data = {};
+      try {
+        data = await response.json();
+      } catch (_error) {
+        data = {};
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Request failed.');
+      }
+
+      return data;
+    };
+
+    const applySearch = (query) => {
+      const normalizedQuery = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      productCards.forEach((card) => {
+        const productName = (card.dataset.productName || '').toLowerCase();
+        const productCategory = (card.dataset.productCategory || '').toLowerCase();
+        const cardText = card.textContent.toLowerCase();
+        const isMatch = !normalizedQuery || productName.includes(normalizedQuery) || productCategory.includes(normalizedQuery) || cardText.includes(normalizedQuery);
+        card.classList.toggle('hidden', !isMatch);
+        if (isMatch) visibleCount += 1;
+      });
+
+      if (!searchFeedback) return;
+      if (!normalizedQuery) {
+        searchFeedback.textContent = '';
+      } else if (visibleCount === 0) {
+        searchFeedback.textContent = 'No products matched your search.';
+      } else {
+        searchFeedback.textContent = `Showing ${visibleCount} product${visibleCount === 1 ? '' : 's'} for "${query.trim()}".`;
+      }
+    };
+
+    if (searchForm && searchInput) {
+      searchForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        applySearch(searchInput.value);
+        closeModal(searchModal);
+        const productsSection = document.getElementById('products');
+        if (productsSection) {
+          productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      searchInput.addEventListener('input', () => {
+        if (!searchInput.value.trim()) {
+          applySearch('');
+        }
+      });
+    }
+
+    const sectionIds = ['home', 'products', 'best-sellers', 'categories', 'values', 'newsletter', 'footer'];
+    const sectionElements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+
+    const setActiveNav = (id) => {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('text-primary-600', isActive);
+        link.classList.toggle('font-semibold', isActive);
+        if (link.classList.contains('text-neutral-600')) {
+          link.classList.toggle('text-neutral-600', !isActive);
+        }
+        if (link.classList.contains('text-neutral-700')) {
+          link.classList.toggle('text-neutral-700', !isActive);
+        }
+      });
+    };
+
+    const getCurrentSection = () => {
+      const scrollPosition = window.scrollY + 140;
+      let currentId = 'home';
+      sectionElements.forEach((section) => {
+        if (section.offsetTop <= scrollPosition) {
+          currentId = section.id;
+        }
+      });
+      return currentId;
+    };
+
+    document.addEventListener('scroll', () => {
+      setActiveNav(getCurrentSection());
+      if (backToTopButton) {
+        backToTopButton.classList.toggle('hidden', window.scrollY < 300);
+      }
+    }, { passive: true });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveNav(target.id);
+      });
+    });
+
+    setActiveNav(getCurrentSection());
+
+    if (backToTopButton) {
+      backToTopButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Form validation for newsletter
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', async function(e) {
+        const emailInput = this.querySelector('input[type="email"]');
+        const email = emailInput.value.trim();
+        
+        // Client-side email validation
+        const emailRegex = /^[a-z0-9._%\-+]+@[a-z0-9.\-]+\.[a-z]{2,}$/i;
+        if (!emailRegex.test(email)) {
+          e.preventDefault();
+          emailInput.classList.add('ring-2', 'ring-red-500');
+          setTimeout(() => emailInput.classList.remove('ring-2', 'ring-red-500'), 2000);
+          return false;
+        }
+
+        e.preventDefault();
+
+        const submitButton = newsletterForm.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton ? submitButton.textContent : '';
+
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Submitting...';
+        }
+
+        try {
+          await apiRequest('/api/newsletter', { email });
+          if (submitButton) {
+            submitButton.textContent = 'Subscribed ✓';
+          }
+          emailInput.value = '';
+          setTimeout(() => {
+            if (submitButton) {
+              submitButton.textContent = originalButtonText;
+              submitButton.disabled = false;
+            }
+          }, 1500);
+        } catch (_error) {
+          if (submitButton) {
+            submitButton.textContent = 'Try Again';
+            submitButton.disabled = false;
+          }
+        }
+      });
+    }
+
+    // Basic cart interaction with security measures
+    const cartCountElement = document.getElementById('cart-count');
+    const addToCartButtons = document.querySelectorAll('[data-add-to-cart]');
+    const cartStorageKey = 'shopWithAnnieCart';
+    let cartItems = [];
+
+    const saveCartToStorage = () => {
+      try {
+        localStorage.setItem(cartStorageKey, JSON.stringify(cartItems));
+      } catch (_error) {
+        // Ignore storage errors gracefully (private mode/full storage)
+      }
+    };
+
+    const loadCartFromStorage = () => {
+      try {
+        const stored = localStorage.getItem(cartStorageKey);
+        if (!stored) return;
+        const parsed = JSON.parse(stored);
+        if (!Array.isArray(parsed)) return;
+
+        cartItems = parsed
+          .map((item) => ({
+            name: String(item.name || '').trim().slice(0, 80),
+            price: Math.max(0, Number(item.price) || 0),
+            quantity: Math.max(1, Number(item.quantity) || 1),
+          }))
+          .filter((item) => item.name.length > 0);
+      } catch (_error) {
+        cartItems = [];
+      }
+    };
+
+    const clearElement = (element) => {
+      while (element.firstChild) {
+        element.removeChild(element.firstChild);
+      }
+    };
+
+    const createCartRow = (item) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border border-neutral-200 rounded-small p-3';
+
+      const left = document.createElement('div');
+      const name = document.createElement('p');
+      name.className = 'font-medium text-neutral-900';
+      name.textContent = item.name;
+      const details = document.createElement('p');
+      details.className = 'text-sm text-neutral-500';
+      details.textContent = `${formatCurrency(item.price)} x ${item.quantity}`;
+      left.appendChild(name);
+      left.appendChild(details);
+
+      const right = document.createElement('div');
+      right.className = 'sm:text-right';
+      const subtotal = document.createElement('p');
+      subtotal.className = 'font-semibold text-neutral-900';
+      subtotal.textContent = formatCurrency(item.price * item.quantity);
+
+      const removeButton = document.createElement('button');
+      removeButton.type = 'button';
+      removeButton.className = 'text-xs text-red-500 hover:text-red-600 mt-1';
+      removeButton.textContent = 'Remove';
+      removeButton.addEventListener('click', () => {
+        cartItems = cartItems.filter((cartItem) => cartItem.name !== item.name);
+        saveCartToStorage();
+        updateCartCount();
+        renderCart();
+      });
+
+      right.appendChild(subtotal);
+      right.appendChild(removeButton);
+      wrapper.appendChild(left);
+      wrapper.appendChild(right);
+
+      return wrapper;
+    };
+
+    const renderCart = () => {
+      if (!cartItemsContainer || !cartEmptyState || !cartTotalElement || !cartCheckoutButton) return;
+
+      if (cartItems.length === 0) {
+        cartItemsContainer.innerHTML = '';
+        cartEmptyState.classList.remove('hidden');
+        cartTotalElement.textContent = formatCurrency(0);
+        cartCheckoutButton.disabled = true;
+        return;
+      }
+
+      cartEmptyState.classList.add('hidden');
+      clearElement(cartItemsContainer);
+      cartItems.forEach((item) => {
+        cartItemsContainer.appendChild(createCartRow(item));
+      });
+
+      const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      cartTotalElement.textContent = formatCurrency(total);
+      cartCheckoutButton.disabled = false;
+    };
+
+    const updateCartCount = () => {
+      const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountElement.textContent = String(count);
+    };
+
+    const getCartTotal = () => cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    const buildWhatsAppCheckoutUrl = () => {
+      const lines = [
+        'Hi Annie! I want to place an order:',
+        '',
+        ...cartItems.map((item, index) => `${index + 1}. ${item.name} x${item.quantity} - ${formatCurrency(item.price * item.quantity)}`),
+        '',
+        `Total: ${formatCurrency(getCartTotal())}`,
+        '',
+        'Please confirm availability and delivery details. Thank you!'
+      ];
+
+      const text = encodeURIComponent(lines.join('\n'));
+      return `https://wa.me/${whatsappBaseNumber}?text=${text}`;
+    };
+
+    addToCartButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        // Prevent double-clicks
+        if (button.disabled) return;
+        
+        const productName = String(button.getAttribute('data-product-name') || 'Product').trim().slice(0, 80);
+        const productPrice = parseInt(button.getAttribute('data-product-price') || '0', 10);
+
+        const existingItem = cartItems.find((item) => item.name === productName);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cartItems.push({ name: productName, price: productPrice, quantity: 1 });
+        }
+
+        saveCartToStorage();
+        updateCartCount();
+        renderCart();
+        button.disabled = true;
+
+        const originalText = button.textContent;
+        button.textContent = 'Added ✓';
+        button.classList.add('bg-primary-600');
+        button.classList.remove('bg-neutral-900');
+
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('bg-primary-600');
+          button.classList.add('bg-neutral-900');
+          button.disabled = false;
+        }, 900);
+      });
+    });
+
+    if (cartCheckoutButton) {
+      cartCheckoutButton.addEventListener('click', async () => {
+        if (cartItems.length === 0) return;
+
+        const originalText = cartCheckoutButton.textContent;
+        cartCheckoutButton.disabled = true;
+        cartCheckoutButton.textContent = 'Preparing...';
+
+        try {
+          const result = await apiRequest('/api/checkout', { items: cartItems });
+          const checkoutUrl = result.checkoutUrl || buildWhatsAppCheckoutUrl();
+          window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+        } catch (_error) {
+          const fallbackUrl = buildWhatsAppCheckoutUrl();
+          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        } finally {
+          cartCheckoutButton.textContent = originalText;
+          cartCheckoutButton.disabled = false;
+        }
+      });
+    }
+
+    loadCartFromStorage();
+    updateCartCount();
+    renderCart();
+  </script>
+</body>
+</html>
